@@ -1,5 +1,3 @@
-import { ThemeProvider } from "./context/ThemeContext.jsx";
-import { LanguageProvider } from "./context/LanguageContext.jsx";
 import Navbar from "./components/layout/Navbar.jsx";
 import Hero from "./components/sections/Hero.jsx";
 import About from "./components/sections/About.jsx";
@@ -13,31 +11,24 @@ import MotionGridBackground from "./components/effects/MotionGridBackground.jsx"
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        {/* កុំដាក់ transform / filter / backdrop-filter លើ wrapper នេះ */}
-        <div className="relative flex flex-col min-h-screen">
-          
-          {/* Portal ទៅ document.body — fixed ជាប់ Viewport ជានិច្ច */}
-          <MotionGridBackground />
-          
-          {/* Content នៅស្រទាប់ខាងលើ */}
-          <div className="relative z-10 flex flex-col flex-grow">
-            <Navbar />
-            <main className="flex-grow">
-              <Hero />
-              <TechStack />
-              <About />
-              <Skills />
-              <Projects />
-              <Experience />
-              <Contact />
-            </main>
-            <Footer />
-          </div>
+    <div className="relative flex flex-col min-h-screen">
+      {/* Background Grid — Portal ទៅ body, fixed z-0 */}
+      <MotionGridBackground />
 
-        </div>
-      </LanguageProvider>
-    </ThemeProvider>
+      {/* Content — ស្រទាប់ខាងលើ z-10 */}
+      <div className="relative z-10 flex flex-col flex-grow">
+        <Navbar />
+        <main className="flex-grow">
+          <Hero />
+          <TechStack />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </div>
   );
 }

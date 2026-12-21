@@ -11,6 +11,7 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative pt-40 pb-6 overflow-hidden">
+      {/* ប្រសិនបើ GlowOrb ប្រើ filter: blur() សូមប្តូរទៅ radial-gradient + transform animation */}
       <GlowOrb className="-left-20 top-20" color="56,189,248" size={500} opacity={0.28} />
       <GlowOrb className="bottom-0 -right-24" color="139,92,246" size={520} opacity={0.22} />
 
@@ -30,13 +31,12 @@ export default function Hero() {
               pauseDuration={2000}
               className="text-transparent bg-gradient-to-r from-sky-500 via-sky-400 to-violet-500 dark:from-sky-300 dark:via-sky-400 dark:to-violet-400 bg-clip-text"
             />
-            
           </h1>
 
           <p className="max-w-xl mt-4 text-lg text-slate-600 dark:text-slate-300">
             {t("personalInfo.tagline", personalInfo.tagline)}
           </p>
-          
+
           <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
             {t("personalInfo.role", personalInfo.role)} ·{" "}
             {t("personalInfo.location", personalInfo.location)}
@@ -62,8 +62,15 @@ export default function Hero() {
               <img
                 src={MyP}
                 alt={personalInfo.name}
+                width="512"
+                height="512"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 className="object-cover w-full h-full"
-                onError={(e) => { e.currentTarget.style.display = "none"; }}
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
               />
             </div>
           </div>

@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useCallback, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 import en from "../i18n/en.js";
 import km from "../i18n/km.js";
 
@@ -6,10 +13,12 @@ const dictionaries = { en, km };
 const LanguageContext = createContext(null);
 
 function lookup(dict, key) {
-  return key.split(".").reduce(
-    (acc, k) => (acc && typeof acc === "object" ? acc[k] : undefined),
-    dict
-  );
+  return key
+    .split(".")
+    .reduce(
+      (acc, k) => (acc && typeof acc === "object" ? acc[k] : undefined),
+      dict
+    );
 }
 
 export function LanguageProvider({ children }) {
@@ -45,10 +54,13 @@ export function LanguageProvider({ children }) {
     setLanguage((l) => (l === "en" ? "km" : "en"));
   }, []);
 
+  const value = useMemo(
+    () => ({ language, setLanguage, toggleLanguage, t, tArray }),
+    [language, toggleLanguage, t, tArray]
+  );
+
   return (
-    <LanguageContext.Provider
-      value={{ language, setLanguage, toggleLanguage, t, tArray }}
-    >
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   );
@@ -56,6 +68,7 @@ export function LanguageProvider({ children }) {
 
 export function useTranslation() {
   const ctx = useContext(LanguageContext);
-  if (!ctx) throw new Error("useTranslation must be used within LanguageProvider");
+  if (!ctx)
+    throw new Error("useTranslation must be used within LanguageProvider");
   return ctx;
 }

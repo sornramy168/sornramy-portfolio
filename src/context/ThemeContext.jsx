@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useCallback, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useCallback,
+  useMemo,
+  useState,
+} from "react";
 
 const ThemeContext = createContext(null);
 
@@ -10,7 +17,9 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
+    const isDark = theme === "dark";
+    root.classList.toggle("dark", isDark);
+    root.style.colorScheme = isDark ? "dark" : "light";
     localStorage.setItem("portfolio:theme", theme);
   }, [theme]);
 
@@ -18,10 +27,13 @@ export function ThemeProvider({ children }) {
     setTheme((t) => (t === "dark" ? "light" : "dark"));
   }, []);
 
+  const value = useMemo(
+    () => ({ theme, setTheme, toggleTheme }),
+    [theme, toggleTheme]
+  );
+
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 

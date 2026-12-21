@@ -1,14 +1,39 @@
 <!doctype html>
-<html lang="en"> <!-- ដក class="dark" ចេញ -->
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content="Sorn Ramy — Full Stack Developer Portfolio" />
     <meta property="og:image" content="/images/og-image.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#030712" />
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ✅ Inline Script កំណត់ Theme មុន Paint (ការពារ FOUC + Grid ដាច់ពណ៌) -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio:theme") || "dark";
+          var root = document.documentElement;
+          var isDark = theme === "dark";
+          root.classList.toggle("dark", isDark);
+          root.classList.toggle("light", !isDark);
+          root.style.colorScheme = isDark ? "dark" : "light";
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", isDark ? "#030712" : "#f8fafc");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
     <title>Sorn Ramy — Full Stack Developer</title>
   </head>
   <body>

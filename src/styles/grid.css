@@ -1,20 +1,17 @@
 /* =========================================================
-   Fixed Viewport Background Grid — មិនរត់តាម Scroll/Item
+   Fixed Viewport Grid — z-0 sibling of #root (z-1)
+   មិនរត់តាម Scroll មិនដាច់គែមពេលអូសលឿន
    ========================================================= */
 
 .grid-bg {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   width: 100vw;
-  height: 100dvh;        /* ជាប់ Viewport ពិតលើ Mobile ពេល URL bar បិទ/បើក */
-  z-index: 0;            /* នៅក្រោម content z-10 និងលើ body background */
+  height: 100dvh;
+  z-index: 0;
   overflow: hidden;
   pointer-events: none;
   background-color: #030712;
-  /* ការពារ transform/filter ពីខាងក្រៅប៉ះពាល់ */
   contain: strict;
   isolation: isolate;
 }
@@ -23,33 +20,29 @@ html:not(.dark) .grid-bg {
   background-color: #f8fafc;
 }
 
-/* បន្ទាត់ Grid — ពង្រីកលើសផ្ទៃដើម្បីកុំឱ្យដាច់គែមពេលអានីមេសិន */
 .grid-bg::before {
   content: "";
   position: absolute;
-  inset: -80px;
-  background-image:
-    linear-gradient(rgba(56, 189, 248, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.10) 1px, transparent 1px);
+  inset: -80px; /* ពង្រីកលើស 1 ក្រឡា (60px) កុំឱ្យដាច់គែម */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M60 0H0V60' fill='none' stroke='%2338bdf8' stroke-opacity='0.10' stroke-width='1'/%3E%3C/svg%3E");
   background-size: 60px 60px;
   background-repeat: repeat;
-  animation: gridScroll 14s linear infinite;
+  animation: gridScroll 18s linear infinite;
   will-change: transform;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   pointer-events: none;
 }
 
-/* Vignette + Glow បញ្ចូល Layer តែមួយ */
 .grid-bg::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 20% 10%, rgba(56, 189, 248, 0.16), transparent 55%),
-    radial-gradient(ellipse at 80% 90%, rgba(139, 92, 246, 0.16), transparent 55%),
-    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.30) 100%);
+    radial-gradient(ellipse at 20% 10%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(ellipse at 80% 90%, rgba(139, 92, 246, 0.14), transparent 55%),
+    radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.28) 100%);
 }
 
 html:not(.dark) .grid-bg::after {
@@ -68,7 +61,8 @@ html:not(.dark) .grid-bg::after {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Mobile / Touch: ឈប់ Animate ដើម្បីសន្សំ GPU */
+@media (max-width: 768px), (hover: none) {
   .grid-bg::before {
     animation: none;
   }
