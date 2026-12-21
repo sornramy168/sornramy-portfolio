@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="relative z-10 flex justify-center w-full px-4 pb-8 mt-12">
       {/* Floating Dock Container */}
-      <div className="flex flex-col items-center w-full max-w-3xl gap-4 px-6 py-4 border shadow-2xl sm:flex-row sm:justify-between rounded-3xl border-slate-200/50 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/70 dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]">
+      <div className="flex flex-col items-center w-full max-w-3xl gap-4 px-6 py-4 border sm:flex-row sm:justify-between rounded-3xl border-slate-200/50 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/70 ">
         
         {/* Profile / Logo */}
         <div className="flex items-center justify-center w-full gap-3 pb-4 border-b sm:justify-start sm:w-auto sm:pb-0 sm:border-b-0 sm:border-r border-slate-200 dark:border-white/10 sm:pr-4">
