@@ -2,21 +2,39 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-
-html, body, #root { 
-  min-height: 100%; 
-  overflow-x: hidden; 
+:root {
+  color-scheme: dark;
 }
 
-/* បង្ខំឱ្យ html និង body ថ្លា 100% ដើម្បីឱ្យ Grid លេចឡើង */
-html, body {
-  background-color: transparent !important;
-  scroll-behavior: smooth; 
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: clip; /* ជំនួស hidden ដើម្បីកុំឱ្យបែក position: fixed */
+  scroll-behavior: smooth;
+  background-color: #030712;
+}
+
+html:not(.dark) {
+  background-color: #f8fafc;
 }
 
 body {
+  min-height: 100%;
+  overflow-x: clip;
+  background-color: transparent;
   @apply font-sans antialiased text-slate-200;
+}
+
+html:not(.dark) body {
+  color: #0f172a;
+}
+
+#root {
+  min-height: 100dvh;
+  isolation: isolate;
 }
 
 html[data-lang="km"] body {
@@ -24,19 +42,24 @@ html[data-lang="km"] body {
   line-height: 1.6;
 }
 
-html:not(.dark) body {
-  color: #0f172a;            
+::selection {
+  background: rgba(56, 189, 248, 0.3);
+  color: #fff;
 }
 
-html { 
-  scroll-behavior: smooth; 
+::-webkit-scrollbar {
+  width: 10px;
 }
-::selection { background: rgba(56, 189, 248, 0.3); color: #fff; }
 
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
 ::-webkit-scrollbar-thumb {
   background: rgba(56, 189, 248, 0.3);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.55); }
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}

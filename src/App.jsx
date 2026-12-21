@@ -15,16 +15,27 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <div className="relative flex flex-col min-h-screen">
+        {/* isolation: isolate ការពារ z-index លោតចេញក្រៅ */}
+        <div className="relative flex flex-col min-h-screen isolate overflow-x-clip">
+          
+          {/* Background Grid — នៅស្រទាប់ z-0 */}
           <MotionGridBackground />
-          <div className="relative z-10 flex flex-col grow">
+          
+          {/* Content — នៅស្រទាប់ z-10 */}
+          <div className="relative z-10 flex flex-col flex-grow">
             <Navbar />
-            <main className="grow">
-              <Hero /><TechStack /><About /><Skills />
-              <Projects /><Experience /><Contact />
+            <main className="flex-grow">
+              <Hero />
+              <TechStack />
+              <About />
+              <Skills />
+              <Projects />
+              <Experience />
+              <Contact />
             </main>
             <Footer />
           </div>
+
         </div>
       </LanguageProvider>
     </ThemeProvider>
