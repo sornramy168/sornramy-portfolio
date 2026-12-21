@@ -1,8 +1,11 @@
 export default function MotionGridBackground() {
   return (
-    <>
-      <div className="grid-bg" aria-hidden="true" />
-      <div className="grid-vignette" aria-hidden="true" />
-    </>
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 overflow-hidden pointer-events-none -z-10"
+    >
+      <div className="absolute inset-0 grid-bg" />
+      <div className="absolute inset-0 grid-vignette" />
+    </div>
   );
 }

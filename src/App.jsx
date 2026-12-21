@@ -16,25 +16,15 @@ export default function App() {
     <ThemeProvider>
       <LanguageProvider>
         <div className="relative flex flex-col min-h-screen">
-          
-          {/* Background Grid */}
           <MotionGridBackground />
-          
-          {/* Content នៅស្រទាប់ខាងលើ z-10 */}
-          <div className="relative z-10 flex flex-col flex-grow">
+          <div className="relative z-10 flex flex-col grow">
             <Navbar />
-            <main className="flex-grow">
-              <Hero />
-              <TechStack />
-              <About />
-              <Skills />
-              <Projects />
-              <Experience />
-              <Contact />
+            <main className="grow">
+              <Hero /><TechStack /><About /><Skills />
+              <Projects /><Experience /><Contact />
             </main>
             <Footer />
           </div>
-          
         </div>
       </LanguageProvider>
     </ThemeProvider>
