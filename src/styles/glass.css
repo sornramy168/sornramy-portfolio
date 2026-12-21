@@ -5,8 +5,6 @@
   -webkit-backdrop-filter: blur(10px) saturate(130%);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 .glass-strong {
@@ -15,8 +13,6 @@
   -webkit-backdrop-filter: blur(16px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: translateZ(0);
-  backface-visibility: hidden;
 }
 
 .glass-hover {
@@ -46,7 +42,7 @@ html:not(.dark) .glass-strong {
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
-/* 👇 បិទ Blur លើ Mobile & Tablet ដើម្បីកុំឱ្យអូសលឿនហើយដាច់ Layer */
+/* បិទ Blur លើ Mobile/Tablet ដើម្បីកុំឱ្យបែក Fixed Layer */
 @media (max-width: 1024px), (hover: none) {
   .glass,
   .glass-strong {
@@ -54,7 +50,6 @@ html:not(.dark) .glass-strong {
     -webkit-backdrop-filter: none !important;
     background-color: rgba(15, 23, 42, 0.92) !important;
   }
-
   html:not(.dark) .glass,
   html:not(.dark) .glass-strong {
     background-color: rgba(255, 255, 255, 0.92) !important;

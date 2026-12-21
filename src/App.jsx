@@ -15,13 +15,13 @@ export default function App() {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        {/* isolation: isolate ការពារ z-index លោតចេញក្រៅ */}
-        <div className="relative flex flex-col min-h-screen isolate overflow-x-clip">
+        {/* កុំដាក់ transform / filter / backdrop-filter លើ wrapper នេះ */}
+        <div className="relative flex flex-col min-h-screen">
           
-          {/* Background Grid — នៅស្រទាប់ z-0 */}
+          {/* Portal ទៅ document.body — fixed ជាប់ Viewport ជានិច្ច */}
           <MotionGridBackground />
           
-          {/* Content — នៅស្រទាប់ z-10 */}
+          {/* Content នៅស្រទាប់ខាងលើ */}
           <div className="relative z-10 flex flex-col flex-grow">
             <Navbar />
             <main className="flex-grow">

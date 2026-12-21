@@ -12,7 +12,7 @@ html:not(.dark) {
 
 html {
   min-height: 100%;
-  overflow-x: clip; /* ជំនួស hidden ដើម្បីកុំឱ្យបែក position: fixed */
+  overflow-x: clip; /* កុំប្រើ hidden — hidden ធ្វើឱ្យ fixed អូសតាម scroll */
   scroll-behavior: smooth;
   background-color: #030712;
 }
@@ -34,7 +34,6 @@ html:not(.dark) body {
 
 #root {
   min-height: 100dvh;
-  isolation: isolate;
 }
 
 html[data-lang="km"] body {
@@ -50,16 +49,13 @@ html[data-lang="km"] body {
 ::-webkit-scrollbar {
   width: 10px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
-
 ::-webkit-scrollbar-thumb {
   background: rgba(56, 189, 248, 0.3);
   border-radius: 999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(56, 189, 248, 0.55);
 }

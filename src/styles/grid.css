@@ -1,23 +1,29 @@
 /* =========================================================
-   Fixed Background Grid + Vignette (Single Layer, GPU Safe)
+   Fixed Viewport Background Grid — មិនរត់តាម Scroll/Item
    ========================================================= */
 
 .grid-bg {
   position: fixed;
-  inset: 0;
-  z-index: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;        /* ជាប់ Viewport ពិតលើ Mobile ពេល URL bar បិទ/បើក */
+  z-index: 0;            /* នៅក្រោម content z-10 និងលើ body background */
   overflow: hidden;
   pointer-events: none;
-
-  /* Fallback ពណ៌ Theme ការពារកុំឱ្យខ្មៅដាច់ពេល GPU Repaint យឺត */
   background-color: #030712;
+  /* ការពារ transform/filter ពីខាងក្រៅប៉ះពាល់ */
+  contain: strict;
+  isolation: isolate;
 }
 
 html:not(.dark) .grid-bg {
   background-color: #f8fafc;
 }
 
-/* បន្ទាត់ Grid — ពង្រីកលើសផ្ទៃ 80px (ធំជាង 60px ក្រឡា) មិនដាច់គែមខាងក្រោម */
+/* បន្ទាត់ Grid — ពង្រីកលើសផ្ទៃដើម្បីកុំឱ្យដាច់គែមពេលអានីមេសិន */
 .grid-bg::before {
   content: "";
   position: absolute;
@@ -34,7 +40,7 @@ html:not(.dark) .grid-bg {
   pointer-events: none;
 }
 
-/* Vignette + Glow បញ្ចូលក្នុង Layer តែមួយ */
+/* Vignette + Glow បញ្ចូល Layer តែមួយ */
 .grid-bg::after {
   content: "";
   position: absolute;
@@ -62,7 +68,6 @@ html:not(.dark) .grid-bg::after {
   }
 }
 
-/* បិទ animation សម្រាប់អ្នកប្រើ Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .grid-bg::before {
     animation: none;
