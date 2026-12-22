@@ -18,7 +18,7 @@ export const personalInfo = {
     github: "https://github.com/sornramy168",
     linkedin: "https://linkedin.com/in/sornramy",
     email: "mailto:sornramy@example.com",
-    telegram: "https://t.me/sornramy"
+    telegram: "https://t.me/sornramy",
   },
 };
 
