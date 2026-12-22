@@ -7,7 +7,7 @@ export const personalInfo = {
   location: "Phnom Penh, Cambodia",
   email: "sornramy168@gmail.com",
   phone: "+855 97 488 9005",
-  resume: "https://drive.google.com/file/d/1WMzMnZyG_zLqAIcXY1Prrr7d8V0pA6Hi/view?usp=drive_link",
+  resume: "https://drive.google.com/file/d/1WMzMnZyG_zLqAIcXY1Prrr7d8V0pA6Hi/view?usp=sharing",
   avatar: "MyPic",
   bio: [
     "I'm a full stack developer passionate about building products that feel effortless to use.",
@@ -18,7 +18,7 @@ export const personalInfo = {
     github: "https://github.com/sornramy168",
     linkedin: "https://linkedin.com/in/sornramy",
     email: "mailto:sornramy@example.com",
-    telegram: "https://t.me/sornramy", // 👈 បន្ថែម Link របស់អ្នកនៅទីនេះ
+    telegram: "https://t.me/sornramy"
   },
 };
 
