@@ -9,7 +9,7 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        // ✅ Fixed: manualChunks must be a function in Vite 8 / Rolldown
+        // Function form works in Vite 8 / Rolldown
         manualChunks(id) {
           if (id.includes("node_modules")) {
             if (id.includes("framer-motion")) {
@@ -21,7 +21,7 @@ export default defineConfig({
           }
         },
 
-        // ✅ Fixed: keep PDF filename as SornRamyCV.pdf (no random hash)
+        // Keep PDF name clean without random hash
         assetFileNames(assetInfo) {
           const fileName = assetInfo.names?.[0] || assetInfo.name || "";
           if (fileName.endsWith(".pdf")) {

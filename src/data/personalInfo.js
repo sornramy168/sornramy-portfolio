@@ -1,5 +1,5 @@
 import MyPic from "../assets/img/IMG.JPG"
-import MyCV from "../../public/SornRamyCV.pdf"
+import MyCV from "./SornRamyCV.pdf"
 
 export const personalInfo = {
   name: "Sorn Ramy",
