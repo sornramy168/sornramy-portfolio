@@ -8,11 +8,21 @@ export default defineConfig({
     cssCodeSplit: true,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ["react", "react-dom"],
-          motion: ["framer-motion"],
+        // Replace manualChunks with advancedChunks
+        advancedChunks: {
+          groups: [
+            {
+              name: "react-vendor",
+              test: /\/node_modules\/(react|react-dom)\//,
+            },
+            {
+              name: "motion-vendor",
+              test: /\/node_modules\/framer-motion\//,
+            },
+          ],
         },
       },
     },
   },
+  assetsInclude: ['**/*.pdf'],
 });
