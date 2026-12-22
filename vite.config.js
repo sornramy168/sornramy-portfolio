@@ -14,6 +14,6 @@ export default defineConfig({
         },
       },
     },
-  },
-  assetsInclude: ['**/*.pdf'],
+  }, // <-- close `build` here
+  assetsInclude: ['**/*.pdf'], // <-- top-level, same level as `build`
 });
