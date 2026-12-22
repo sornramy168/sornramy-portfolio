@@ -25,6 +25,7 @@ export default function Hero() {
           <h1 className="mt-6 text-4xl font-semibold leading-tight text-slate-900 dark:text-white sm:text-6xl">
             {t("hero.hiIm")}{" "}
             <Typewriter
+              key={t("hero.name")}
               text={t("hero.name")}
               typingSpeed={150}
               deletingSpeed={100}

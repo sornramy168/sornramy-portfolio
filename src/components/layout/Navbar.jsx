@@ -36,11 +36,9 @@ export default function Navbar() {
             style={{
               backdropFilter: "blur(16px) saturate(150%)",
               WebkitBackdropFilter: "blur(16px) saturate(150%)",
-              // 👇 ប្តូរពណ៌តាម Theme
               backgroundColor: scrolled 
                 ? (isDark ? "rgba(15, 23, 42, 0.75)" : "rgba(255, 255, 255, 0.85)") 
                 : (isDark ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.5)"),
-              // 👇 ប្តូរពណ៌ Border តាម Theme
               border: isDark ? "1px solid rgba(255, 255, 255, 0.1)" : "1px solid rgba(255, 255, 255, 0.8)",
               boxShadow: scrolled 
                 ? (isDark ? "0 10px 40px -10px rgba(0,0,0,0.5)" : "0 10px 40px -10px rgba(0,0,0,0.1)") 

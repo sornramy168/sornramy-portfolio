@@ -1,34 +1,53 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+
+function splitGraphemes(str = "") {
+  if (typeof Intl !== "undefined" && Intl.Segmenter) {
+    const segmenter = new Intl.Segmenter(undefined, {
+      granularity: "grapheme",
+    });
+    return Array.from(segmenter.segment(str), (item) => item.segment);
+  }
+  return Array.from(str);
+}
 
 export default function Typewriter({
   text = "Sorn Ramy",
-  typingSpeed = 150,     // Speed of typing (ms)
-  deletingSpeed = 100,   // Speed of deleting (ms)
-  pauseDuration = 2000,  // How long to wait before deleting/typing again (ms)
+  typingSpeed = 150,
+  deletingSpeed = 100,
+  pauseDuration = 2000,
   className = "",
 }) {
+  const chars = useMemo(() => splitGraphemes(text), [text]);
+
   const [currentText, setCurrentText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
   const [index, setIndex] = useState(0);
+
+  // ✅ Reset when language / text changes
+  useEffect(() => {
+    setCurrentText("");
+    setIsDeleting(false);
+    setIndex(0);
+  }, [text]);
 
   useEffect(() => {
     let timeout;
 
     // 1. Typing
-    if (!isDeleting && index < text.length) {
+    if (!isDeleting && index < chars.length) {
       timeout = setTimeout(() => {
-        setCurrentText(text.substring(0, index + 1));
+        setCurrentText(chars.slice(0, index + 1).join(""));
         setIndex(index + 1);
       }, typingSpeed);
     }
     // 2. Finished typing → pause → start deleting
-    else if (!isDeleting && index === text.length) {
+    else if (!isDeleting && index === chars.length) {
       timeout = setTimeout(() => setIsDeleting(true), pauseDuration);
     }
     // 3. Deleting
     else if (isDeleting && index > 0) {
       timeout = setTimeout(() => {
-        setCurrentText(text.substring(0, index - 1));
+        setCurrentText(chars.slice(0, index - 1).join(""));
         setIndex(index - 1);
       }, deletingSpeed);
     }
@@ -38,12 +57,11 @@ export default function Typewriter({
     }
 
     return () => clearTimeout(timeout);
-  }, [index, isDeleting, text, typingSpeed, deletingSpeed, pauseDuration]);
+  }, [index, isDeleting, chars, typingSpeed, deletingSpeed, pauseDuration]);
 
   return (
     <span className={className}>
       {currentText}
-      {/* Blinking cursor */}
       <span className="animate-pulse text-sky-400">|</span>
     </span>
   );
