@@ -1,4 +1,5 @@
 import MyPic from "../assets/img/IMG.JPG"
+import MyCV from "./SornRamyCV.pdf"
 
 export const personalInfo = {
   name: "Sorn Ramy",
@@ -7,8 +8,8 @@ export const personalInfo = {
   location: "Phnom Penh, Cambodia",
   email: "sornramy168@gmail.com",
   phone: "+855 97 488 9005",
-  resume: "https://drive.google.com/file/d/1WMzMnZyG_zLqAIcXY1Prrr7d8V0pA6Hi/view?usp=sharing",
-  avatar: "MyPic",
+  resume: MyCV,
+  avatar: MyPic,
   bio: [
     "I'm a full stack developer passionate about building products that feel effortless to use.",
     "I work across the stack — from crafting accessible React interfaces to designing resilient APIs and databases.",
